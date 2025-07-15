@@ -4,18 +4,20 @@ services:
   pharmaview:
     build: .
     container_name: pharmaview-app
-    runtime: nvidia  # Para suporte GPU
+    # runtime: nvidia  # Descomente para usar GPU
     environment:
-      - NVIDIA_VISIBLE_DEVICES=all
+      # - NVIDIA_VISIBLE_DEVICES=all  # Descomente para GPU
       - OPENCV_FFMPEG_CAPTURE_OPTIONS=rtsp_transport;tcp
+      - DISPLAY=:0  # Para interface gráfica (se disponível)
     volumes:
       - ./data:/app/data
       - ./models:/app/models
       - ./zones.json:/app/zones.json
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw  # Para interface gráfica
     networks:
       - pharmaview-network
     restart: unless-stopped
-    # Para desenvolvimento - remova em produção
+    # Para desenvolvimento
     stdin_open: true
     tty: true
 
