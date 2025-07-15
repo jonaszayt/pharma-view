@@ -35,6 +35,10 @@ RUN mkdir -p data/input data/output models
 ENV PYTHONPATH="/app/src"
 ENV OPENCV_FFMPEG_CAPTURE_OPTIONS="rtsp_transport;tcp"
 
+# Configurar permissões para acesso a dispositivos de vídeo
+RUN groupadd -g 1000 video || true
+RUN usermod -a -G video root || true
+
 # Expose port for potential web interface
 EXPOSE 8000
 
