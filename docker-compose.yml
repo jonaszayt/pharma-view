@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  pharmaview:
+    build: .
+    container_name: pharmaview-app
+    runtime: nvidia  # Para suporte GPU
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - OPENCV_FFMPEG_CAPTURE_OPTIONS=rtsp_transport;tcp
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./zones.json:/app/zones.json
+    networks:
+      - pharmaview-network
+    restart: unless-stopped
+    # Para desenvolvimento - remova em produção
+    stdin_open: true
+    tty: true
+
+  # Serviço opcional para banco de dados (futuro)
+  # database:
+  #   image: postgres:15
+  #   container_name: pharmaview-db
+  #   environment:
+  #     POSTGRES_DB: pharmaview
+  #     POSTGRES_USER: pharmaview
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - pharmaview-network
+
+networks:
+  pharmaview-network:
+    driver: bridge
+
+# volumes:
+#   postgres_data:
