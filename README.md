@@ -164,11 +164,32 @@ Arquivo `dwell_events.csv` com estrutura:
 - **Memory Management**: Gallery timeout para liberar memória
 - **TCP Transport**: Configuração otimizada para streams RTSP
 
-## 🐳 Docker (Futuro)
+## 🐳 Docker
 
-```dockerfile
-FROM nvidia/cuda:11.8-runtime-ubuntu22.04
-# Configuração para execução em container
+### Execução com Docker Compose
+
+```bash
+# Build e execução
+docker-compose up --build
+
+# Em background
+docker-compose up -d
+
+# Visualizar logs
+docker-compose logs -f pharmaview
+
+# Parar
+docker-compose down
+```
+
+### Build manual
+
+```bash
+# Build da imagem
+docker build -t pharmaview .
+
+# Execução com GPU
+docker run --gpus all -v $(pwd)/data:/app/data pharmaview
 ```
 
 ## 📈 Análise de Performance
