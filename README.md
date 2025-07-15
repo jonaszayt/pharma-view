@@ -94,6 +94,61 @@ Crie um arquivo `zones.json` para definir as áreas de interesse:
 }
 ```
 
+## 🚀 Início Rápido
+
+### 1. Setup Automático
+```bash
+# Clone o repositório
+git clone https://github.com/jonas13fer/pharma-view.git
+cd pharma-view
+
+# Execute o script de configuração
+./scripts/setup.sh
+
+# Baixe os modelos necessários
+./scripts/download_models.sh
+```
+
+### 2. Configuração
+```bash
+# Copie e edite as configurações
+cp .env.example .env
+nano .env
+
+# Configure suas zonas
+nano zones.json
+```
+
+### 3. Execução
+```bash
+# Método 1: Python direto
+python src/yolo_pharmacy_re_id_entry_exit.py
+
+# Método 2: Docker
+docker-compose up --build
+```
+
+## 📁 Estrutura Final do Projeto
+
+```
+pharma-view/
+├── 📄 README.md                   # Este arquivo
+├── 📄 LICENSE                     # Licença MIT
+├── 📄 requirements.txt            # Dependências Python
+├── 📄 Dockerfile                  # Container Docker
+├── 📄 docker-compose.yml          # Orquestração Docker
+├── 📄 .env.example               # Exemplo de configuração
+├── 📄 zones.json                 # Configuração de zonas
+├── 📁 .github/workflows/         # CI/CD GitHub Actions
+├── 📁 src/                       # Código fonte
+│   └── 📄 yolo_pharmacy_re_id_entry_exit.py
+├── 📁 data/                      # Dados de entrada/saída
+├── 📁 models/                    # Modelos ML
+├── 📁 docs/                      # Documentação
+├── 📁 tests/                     # Testes automatizados
+└── 📁 scripts/                   # Scripts utilitários
+```
+
 ## 🎯 Como Usar
 
 ### Execução Básica
